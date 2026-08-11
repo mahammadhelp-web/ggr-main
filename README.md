@@ -13,6 +13,8 @@ Modern və responsive website GGR (Genç Girişimsel Radyologlar) üçün. Next.
 - **Team Management**: Komanda üzvlərinin idarə edilməsi
 - **Blog System**: Blog yazılarının idarə edilməsi
 - **Event Management**: Tədbirlərin idarə edilməsi (ICS import)
+- **Newsletter System**: E-posta abonelik sistemi və avtomatik bildirimlər
+- **Event Notifications**: Yeni tədbirlər üçün avtomatik e-posta bildirimləri
 - **User Management**: Admin istifadəçilərinin idarə edilməsi
 - **Form Management**: Müxtəlif formların idarə edilməsi
 
@@ -36,6 +38,42 @@ EMAIL_PASS=your-app-password
 
 ```bash
 node scripts/test-email.js
+```
+
+## 📬 Newsletter və Bildirim Sistemi
+
+Sistem avtomatik olaraq yeni tədbirləri aşkar edir və abunəçilərə e-posta bildirimləri göndərir.
+
+### Xüsusiyyətlər:
+
+- **Avtomatik Tədbir Aşkarlama**: ICS kalendarından yeni tədbirləri avtomatik aşkar edir
+- **Unikal Tədbir Yoxlanışı**: Eyni tədbir üçün təkrarlanan bildirimlərin qarşısını alır
+- **Batch Email Göndərmə**: Performans üçün e-poçtları batch-lər halında göndərir
+- **Retry Mexanizmi**: Uğursuz bildirimləri avtomatik yenidən cəhd edir
+- **Abunəçi Tercihləri**: İstifadəçilər bildirim növlərini seçə bilər
+- **Admin İdarəetməsi**: Tam admin paneli ilə bildirimləri idarə edin
+
+### API Endpoints:
+
+- `POST /api/newsletter/subscribe` - Yeni abonelik
+- `POST /api/newsletter/unsubscribe` - Abonelik iptalı
+- `GET /api/admin/newsletter` - Abunəçiləri idarə et
+- `GET /api/admin/notifications` - Bildirimləri idarə et
+- `POST /api/admin/notifications/retry` - Uğursuz bildirimləri yenidən cəhd et
+- `GET /api/health/notifications` - Sistem sağlamlığı
+
+### Test Etmək:
+
+```bash
+npm run test-notifications
+```
+
+### Migrasiya:
+
+Mövcud abunəçilər üçün:
+
+```bash
+npm run migrate-newsletter
 ```
 
 ## 🛠️ Quraşdırma
@@ -150,6 +188,8 @@ npm start
 - **User Management**: Admin istifadəçilərini idarə et
 - **Form Management**: Form məlumatlarını idarə et
 - **Position Management**: Vəzifə məlumatlarını idarə et
+- **Newsletter Management**: E-posta abunəçilərini idarə et
+- **Notification Management**: Tədbir bildirimlərini idarə et
 - **Design System**: UI komponentlərinin nümayişi
 
 ## 🚀 Deployment
@@ -202,6 +242,8 @@ docker run -p 3000:3000 ggr-website
 - `npm run start` - Production server
 - `npm run lint` - Code linting
 - `npm run init-seo` - SEO məlumatlarını daxil et
+- `npm run test-notifications` - Notification sistemi test et
+- `npm run migrate-newsletter` - Newsletter məlumatlarını migrasiya et
 - `npm run test-db` - Database test
 - `npm run generate-analytics` - Analytics məlumatları yarat
 - `npm run test-analytics` - Analytics test

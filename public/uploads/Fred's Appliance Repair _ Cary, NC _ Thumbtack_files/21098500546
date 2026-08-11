@@ -1,0 +1,6 @@
+
+(function() {
+  
+console.error("Optly-μ is disabled due to an error.\n" + decodeURIComponent("Error%20building%20microsnippet%3A%20Fail%20to%20retrieve%20visitor%20id.%20Type%3A%20cookie%2C%20Name%3A%20p"));
+  
+})()

@@ -84,11 +84,12 @@ const Header = ({ dark = false }: HeaderProps) => {
                          <span className={`font-extrabold text-3xl mobile:text-4xl tracking-wide transition-colors duration-300 ${
                isScrolled || isMenuOpen ? 'bg-gradient-to-r from-[#397FF3] to-[#102A7A] bg-clip-text text-transparent' : 'text-white'
              }`}>
-              <img
+              {/* <img
                 src={isScrolled || isMenuOpen ? "uploads/ggr_logo_blue.svg" : "uploads/ggr_logo_white.svg"}
                 alt="GGR Logo"
                 className="w-12 h-12"
-              />
+              /> */}
+              GGR
             </span>
           </Link>
 

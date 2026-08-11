@@ -22,6 +22,8 @@ type EventCache = {
 }
 
 const ONE_HOUR_MS = 60 * 60 * 1000
+const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000
+const DEFAULT_EVENT_DURATION_MS = 2 * 60 * 60 * 1000
 
 const SKELETON_COUNTDOWN = { days: 0, hours: 0, minutes: 0, seconds: 0 }
 
@@ -63,7 +65,15 @@ const UpcomingEvent = () => {
       if (isCancelled) return
       setEvent(ev)
       setLoading(false)
-      setIsPast(ev?.start ? new Date(ev.start).getTime() <= Date.now() : false)
+      if (ev?.start) {
+        const startMs = new Date(ev.start).getTime()
+        const endMs = ev.end ? new Date(ev.end).getTime() : (startMs + DEFAULT_EVENT_DURATION_MS)
+        const now = Date.now()
+        // Consider event "past" only after grace window expires
+        setIsPast(now > (endMs + TWELVE_HOURS_MS))
+      } else {
+        setIsPast(false)
+      }
     }
 
     const load = async () => {
@@ -104,20 +114,26 @@ const UpcomingEvent = () => {
 
     const timer = setInterval(() => {
       const now = Date.now()
-      const eventTime = new Date(event.start).getTime()
-      const distance = eventTime - now
+      const startMs = new Date(event.start).getTime()
+      const endMs = event.end ? new Date(event.end).getTime() : (startMs + DEFAULT_EVENT_DURATION_MS)
+      const distanceToStart = startMs - now
 
-      if (distance > 0) {
+      if (distanceToStart > 0) {
         setCountdown({
-          days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-          minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-          seconds: Math.floor((distance % (1000 * 60)) / 1000)
+          days: Math.floor(distanceToStart / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((distanceToStart % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minutes: Math.floor((distanceToStart % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((distanceToStart % (1000 * 60)) / 1000)
         })
+        setIsPast(false)
       } else {
+        // After start: keep showing as not past until grace window ends
         setCountdown({ days: 0, hours: 0, minutes: 0, seconds: 0 })
-        setIsPast(true)
-        clearInterval(timer)
+        const isAfterGrace = now > (endMs + TWELVE_HOURS_MS)
+        setIsPast(isAfterGrace)
+        if (isAfterGrace) {
+          clearInterval(timer)
+        }
       }
     }, 1000)
 

@@ -7,6 +7,8 @@ export { default as Position } from './Position';
 export { default as SEO } from './SEO';
 export { default as SiteSettings } from './SiteSettings';
 export { default as Form } from './Form';
+export { default as Newsletter } from './Newsletter';
+export { default as EventNotification } from './EventNotification';
 
 export type { IUser } from './User';
 export type { ITeam } from './Team';
@@ -17,3 +19,5 @@ export type { IPosition } from './Position';
 export type { ISEO } from './SEO';
 export type { ISiteSettings } from './SiteSettings';
 export type { IForm } from './Form';
+export type { INewsletter } from './Newsletter';
+export type { IEventNotification } from './EventNotification';

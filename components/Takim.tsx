@@ -8,9 +8,9 @@ import { FaLinkedin, FaFacebook, FaTwitter, FaInstagram } from 'react-icons/fa'
 const TEAM_MEMBERS = [
   {
     _id: '1',
-    name: 'Dr. Aylin Demir',
-    position: 'Girişimsel Radyolog (Non-Vasküler Odaklı)',
-    bio: 'Görüntü rehberli prosedürler ve tümör ablasyon teknikleri konusunda uzmanlaşmıştır. Minimal invaziv tedavi yöntemleri üzerine uluslararası araştırmalara aktif olarak katkıda bulunmaktadır.',
+    name: 'Dr. Ahmet Burak Kara',
+    position: 'Genç Girişimsel Radyolog',
+    bio: 'Gaziantep Şehir Hastanesi',
     image: '',
     socialMedia: {
       facebook: '#',
@@ -21,9 +21,9 @@ const TEAM_MEMBERS = [
   },
   {
     _id: '2',
-    name: 'Dr. Mehmet Kaya',
-    position: 'Girişimsel Radyolog (Vasküler ve Onkoloji)',
-    bio: 'Vasküler girişimler ve onkoloji ile ilgili prosedürlerde deneyimlidir. Genç radyologları yetiştirme konusunda tutkulu ve hasta bakımında mükemmellik arayışındadır.',
+    name: 'Dr. Erbil Arık',
+    position: 'Genç Girişimsel Radyolog',
+    bio: 'Marma Üniversitesi',
     image: '',
     socialMedia: {
       facebook: '#',
@@ -34,10 +34,23 @@ const TEAM_MEMBERS = [
   },
   {
     _id: '3',
-    name: 'Dr. Selin Aras',
-    position: 'Pediatrik Girişimsel Radyolog',
-    bio: 'Pediatrik non-vasküler girişimler, drenaj prosedürleri ve hasta sonuçlarını iyileştirme konularına odaklanmıştır. Çocuk hastaların bakımında özel uzmanlığa sahiptir.',
-    image: '',
+    name: 'Dr. İsmail Caymaz',
+    position: 'Genç Girişimsel Radyolog',
+    bio: 'Medera Hospital Bakü',
+    // image: '',
+    socialMedia: {
+      facebook: '#',
+      linkedin: '#',
+      twitter: '#',
+      instagram: '#'
+    }
+  },
+  {
+    _id: '4',
+    name: 'Dr. Ömer Faruk Topaloğlu',
+    position: 'Genç Girişimsel Radyolog',
+    bio: 'Sakarya Eğitim Ve Araştırma Hastanesi',
+    // image: '/uploads/omer_faruk.jpg',
     socialMedia: {
       facebook: '#',
       linkedin: '#',
@@ -71,15 +84,15 @@ const Takim: React.FC = () => {
           viewport={{ once: true }}
         >
           <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
-            Uzman Ekibimizle Tanışın
+            Ekibimizle Tanışın
           </h2>
           <div className="w-24 h-1 rounded-full bg-gradient-to-r from-[#08BCF8] via-[#0789F7] via-[#065DF4] to-[#093B9E] mb-6 mx-auto"></div>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          {/* <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             Deneyimli ve uzman radyologlarımız, modern tekniklerle en iyi hizmeti sunmaktadır.
-          </p>
+          </p> */}
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-6xl mx-auto justify-items-center">
           {TEAM_MEMBERS.map((member, index) => (
             <motion.div
               key={member._id}
@@ -93,7 +106,7 @@ const Takim: React.FC = () => {
               whileHover={prefersReducedMotion ? undefined : { y: -5 }}
               className="group bg-white rounded-2xl p-6 text-center"
             >
-              <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center">
+              <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center hidden">
                 {member.image ? (
                   <img
                     src={member.image}
@@ -113,7 +126,7 @@ const Takim: React.FC = () => {
               <h3 className="text-xl font-bold text-gray-900 mb-2">{member.name}</h3>
               <p className="text-purple-600 font-medium mb-4">{member.position}</p>
               <p className="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-3">{member.bio}</p>
-              <div className="flex items-center justify-center gap-3">
+              {/* <div className="flex items-center justify-center gap-3">
                 {Object.entries(member.socialMedia || {}).map(([key, url]) => {
                   if (!url) return null
                   const Icon = SOCIAL_ICONS[key as keyof typeof SOCIAL_ICONS]
@@ -142,7 +155,7 @@ const Takim: React.FC = () => {
                     </a>
                   )
                 })}
-              </div>
+              </div> */}
             </motion.div>
           ))}
         </div>

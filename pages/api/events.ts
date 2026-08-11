@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import ical, { VEvent } from 'node-ical';
+import { EventDetector } from '../../utils/eventDetector';
 
 type ParsedEvent = {
   id: string;
@@ -196,6 +197,16 @@ async function fetchAndParseIcs(icsUrl: string): Promise<ParsedEvent[]> {
   return parsed.filter(e => !!e.start);
 }
 
+// Background event detection function
+async function checkForNewEvents(events: ParsedEvent[]): Promise<void> {
+  try {
+    const detector = new EventDetector();
+    await detector.detectNewEvents(events);
+  } catch (error) {
+    console.error('Error detecting new events:', error);
+  }
+}
+
 export default async function handler(req: NextApiRequest, res: NextApiResponse<ApiResponse>) {
   if (req.method !== 'GET') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
@@ -224,6 +235,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
       res.setHeader('Cache-Control', 'no-store');
     }
     const events = await fetchAndParseIcs(testUrl || icsUrl);
+
+    // Check for new events and send notifications (only when not bypassing cache)
+    if (!bypass && !debug) {
+      // Run this asynchronously to not block the API response
+      setImmediate(() => {
+        checkForNewEvents(events).catch(console.error);
+      });
+    }
 
     if (debug) {
       const sample = events.slice(0, 5).map(e => ({ id: e.id, title: e.title, start: e.start, end: e.end, url: e.url }));

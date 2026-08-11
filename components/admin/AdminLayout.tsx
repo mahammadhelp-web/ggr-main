@@ -11,7 +11,9 @@ import {
   HiX,
   HiMenu,
   HiLogout,
-  HiUserGroup
+  HiUserGroup,
+  HiMail,
+  HiBell
 } from 'react-icons/hi';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -34,6 +36,8 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPage }) => {
     { name: 'Takım', href: '/admin/team', icon: HiUsers },
     { name: 'Formlar', href: '/admin/forms', icon: HiDocumentText },
     { name: 'Kullanıcılar', href: '/admin/users', icon: HiUserGroup },
+    { name: 'Newsletter', href: '/admin/newsletter', icon: HiMail },
+    { name: 'Bildirimler', href: '/admin/notifications', icon: HiBell },
     { name: 'Analitik', href: '/admin/analytics', icon: HiChartBar },
     { name: 'Dizayn Sistemi', href: '/admin/design-system', icon: HiSortAscending },
   ];

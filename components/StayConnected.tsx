@@ -5,21 +5,64 @@ import { motion } from 'framer-motion'
 import { Button, Input } from './ui'
 
 const StayConnected = () => {
-  const [email, setEmail] = useState('')
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    hospitalName: ''
+  })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
 
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }))
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email) return
+    if (!formData.firstName || !formData.lastName || !formData.email || !formData.phone || !formData.hospitalName) return
 
     setIsSubmitting(true)
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      setIsSubmitted(true)
-      setEmail('')
+      const response = await fetch('/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ 
+          ...formData,
+          preferences: {
+            eventNotifications: true,
+            weeklyDigest: true,
+            announcements: true
+          }
+        }),
+      })
+
+      const data = await response.json()
+      
+      if (data.success) {
+        setIsSubmitted(true)
+        setFormData({
+          firstName: '',
+          lastName: '',
+          email: '',
+          phone: '',
+          hospitalName: ''
+        })
+      } else {
+        // Handle error
+        console.error('Subscription error:', data.message)
+        // You could add error state here to show to user
+      }
     } catch (error) {
-      console.error('Abonelik hatası:', error)
+      console.error('Subscription error:', error)
+      // You could add error state here to show to user
     } finally {
       setIsSubmitting(false)
     }
@@ -47,51 +90,83 @@ const StayConnected = () => {
                 Gelişmelerden Haberdar Olun
               </h3>
               <p className="text-white/90 text-sm sm:text-base lg:text-lg mb-6 px-4 sm:px-8 md:px-16 lg:px-32 leading-relaxed">
-                Deneyimli ve uzman girişimsel radyologlarımız, modern tekniklerle en iyi hizmeti sunar.
+                Canlı sunumlardan haberdar olmak için bilgilerinizi kaydedebilirsiniz.
               </p>
               <motion.form
                 onSubmit={handleSubmit}
-                className="flex flex-col sm:flex-row gap-0 max-w-md sm:max-w-lg mx-auto px-4"
+                className="max-w-2xl mx-auto px-4"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
                 viewport={{ once: true }}
               >
-                <div className="relative flex-1">
-                  <div className="relative flex items-center">
-                    <Input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="E-posta Adresi"
-                      required
-                      className="pr-32 sm:pr-40 py-3 sm:py-4 text-sm sm:text-base lg:text-lg"
-                    />
-                    <Button
-                      type="submit"
-                      variant="primary"
-                      size="md"
-                      className="absolute right-0 top-1/2 -translate-y-1/2 rounded-r-lg flex items-center justify-center gap-1 sm:gap-2 h-10 sm:h-12 lg:h-14 px-4 sm:px-6 lg:px-8 mr-1 sm:mr-2 text-xs sm:text-sm lg:text-lg"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <div className="w-4 h-4 sm:w-5 sm:h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                          <span className="hidden sm:inline">Gönderiliyor...</span>
-                          <span className="sm:hidden">...</span>
-                        </>
-                      ) : isSubmitted ? (
-                        <>
-                          <span className="hidden sm:inline">Aboneliğiniz Onaylandı!</span>
-                          <span className="sm:hidden">✓</span>
-                        </>
-                      ) : (
-                        <>
-                          <span className="hidden sm:inline">Abone Ol</span>
-                          <span className="sm:hidden">Abone</span>
-                        </>
-                      )}
-                    </Button>
-                  </div>
+                <div className="space-y-4 mb-4">
+                  <Input
+                    type="text"
+                    name="firstName"
+                    value={formData.firstName}
+                    onChange={handleInputChange}
+                    placeholder="Adınız"
+                    required
+                    className="py-3 sm:py-4 text-sm sm:text-base lg:text-lg"
+                  />
+                  <Input
+                    type="text"
+                    name="lastName"
+                    value={formData.lastName}
+                    onChange={handleInputChange}
+                    placeholder="Soyadınız"
+                    required
+                    className="py-3 sm:py-4 text-sm sm:text-base lg:text-lg"
+                  />
+                  <Input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    placeholder="E-posta Adresi"
+                    required
+                    className="py-3 sm:py-4 text-sm sm:text-base lg:text-lg"
+                  />
+                  <Input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                    placeholder="Telefon Numarası"
+                    required
+                    className="py-3 sm:py-4 text-sm sm:text-base lg:text-lg"
+                  />
+                  <Input
+                    type="text"
+                    name="hospitalName"
+                    value={formData.hospitalName}
+                    onChange={handleInputChange}
+                    placeholder="Hastane adı"
+                    required
+                    className="py-3 sm:py-4 text-sm sm:text-base lg:text-lg"
+                  />
+                </div>
+                <div className="flex justify-center mt-8">
+                  <Button
+                    type="submit"
+                    variant="outline"
+                    size="md"
+                    className="px-8 py-3 sm:py-4 text-sm sm:text-base lg:text-lg border-white text-white hover:bg-white hover:text-blue-primary"
+                  >
+                  {isSubmitting ? (
+                    <>
+                      <div className="w-4 h-4 sm:w-5 sm:h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                      Gönderiliyor...
+                    </>
+                  ) : isSubmitted ? (
+                    <>
+                      ✓ Aboneliğiniz Onaylandı!
+                    </>
+                  ) : (
+                    'Abone Ol'
+                  )}
+                  </Button>
                 </div>
               </motion.form>
               {isSubmitted && (

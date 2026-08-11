@@ -41,7 +41,7 @@ const WhatsAppChat = () => {
   }, [messages]);
 
   const sendToWhatsApp = (userMessage: string) => {
-    const phoneNumber = '+994513306776';
+    const phoneNumber = '+994503508463';
     const encodedMessage = encodeURIComponent(`Yeni mesaj saytdan: ${userMessage}`);
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
     window.open(whatsappUrl, '_blank');
@@ -86,7 +86,7 @@ const WhatsAppChat = () => {
   };
 
   const openWhatsAppDirectly = () => {
-    const phoneNumber = '+994513306776';
+    const phoneNumber = '+994503508463';
     const message = 'Merhaba! Size nasıl yardımcı olabilirim?';
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
@@ -105,7 +105,7 @@ const WhatsAppChat = () => {
               </div>
               <div>
                 <h3 className="font-semibold">WhatsApp Chat</h3>
-                <p className="text-sm text-green-100">+994 51 330 67 76</p>
+                <p className="text-sm text-green-100">+994 50 350 84 63</p>
               </div>
             </div>
             <button
@@ -214,7 +214,7 @@ export default function App({ Component, pageProps }: AppProps) {
     <AdminProvider>
     <main className={inter.className}>
       <Component {...pageProps} />
-      <WhatsAppChat />
+      {/* <WhatsAppChat /> */}
     </main>
     </AdminProvider>
   )

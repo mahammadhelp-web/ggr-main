@@ -11,7 +11,10 @@
     "test-db": "node scripts/test-db.js",
     "generate-analytics": "node scripts/generate-analytics-data.js",
     "test-analytics": "node scripts/test-analytics.js",
-    "create-admins": "node scripts/create-default-admins.js"
+    "create-admins": "node scripts/create-default-admins.js",
+    "test-notifications": "node scripts/test-notification-system.js",
+    "migrate-newsletter": "node scripts/migrate-newsletter-data.js",
+    "test-email": "node scripts/test-email.js"
   },
   "dependencies": {
     "@tailwindcss/line-clamp": "^0.4.4",

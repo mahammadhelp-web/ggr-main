@@ -78,7 +78,7 @@ const Home: React.FC<HomeProps> = ({ positions, teamMembers, seo, site }) => (
       {seo?.ogImage && <meta property="og:image" content={seo.ogImage} />}
       {seo?.canonicalUrl && <meta property="og:url" content={seo.canonicalUrl} />}
       <meta property="og:type" content="website" />
-      <link rel="icon" href={site?.favicon || '/uploads/icon_white.svg'} />
+      <link rel="icon" href={'/uploads/icon_white.svg'} />
     </Head>
 
     <main className="min-h-screen">
@@ -88,7 +88,7 @@ const Home: React.FC<HomeProps> = ({ positions, teamMembers, seo, site }) => (
       <StayConnected />
       <Takim />
       <OldPablications />
-      <Contact />
+      {/* <Contact /> */}
       <Footer />
     </main>
   </>

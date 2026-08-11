@@ -26,13 +26,6 @@ const Footer = () => {
       icon: HiMail,
     },
     {
-      type: "phone",
-      label: "Telefon",
-      value: settings?.contactPhone || "+90 506 358 19 71",
-      href: settings?.contactPhone ? `tel:${settings.contactPhone}` : "tel:+905063581971",
-      icon: HiPhone,
-    },
-    {
       type: "address",
       label: "Adres",
       value: settings?.address || "İstanbul, Türkiye",
@@ -64,8 +57,8 @@ const Footer = () => {
           <div className="flex flex-col w-full lg:w-[363px] items-start gap-3 relative">
             <div className="flex flex-col items-start gap-3 relative ">
               <div className="flex items-center justify-center gap-3 ">
-                <img src="uploads/ggr_logo_white.svg" alt="GGR Logo" className="w-12 h-12" />
-
+                {/* <img src="uploads/ggr_logo_white.svg" alt="GGR Logo" className="w-12 h-12" /> */}
+                 <span className='text-white text-4xl font-bold'>GGR</span>
                 <div className="flex flex-col h-[52px] items-start justify-center relative flex-1 ">
                   <div className="flex items-center gap-[9px] ">
                     <h1 className="relative w-11 h-5 mt-[-1.00px] font-bold text-white text-xl ">
@@ -73,17 +66,17 @@ const Footer = () => {
                     </h1>
                   </div>
                   <p className="relative w-fit font-light text-[#ffffffcc] text-xs tracking-[0] leading-[26px] whitespace-nowrap">
-                    Young Interventional Radiologists
+                    Genç Girişimsel Radyologlar
                   </p>
                 </div>
               </div>
 
               <p className="relative text-sm font-light text-white/70">
-                GGR (Young Interventional Radiologists) is an international community of young Turkish doctors from Türkiye, the US, Azerbaijan, and beyond.
+                GGR (Genç Girişimsel Radyologlar), Türkiye, ABD, Azerbaycan ve daha birçok ülkeden genç Türk doktorların oluşturduğu uluslararası bir topluluktur.
               </p>
             </div>
 
-            <div className="flex flex-col items-start gap-2 relative w-full">
+            {/* <div className="flex flex-col items-start gap-2 relative w-full">
               <div className="relative ">
                 <h2 className="font-semibold text-white">
                   Sosyal Medya
@@ -103,7 +96,7 @@ const Footer = () => {
                   </a>
                 ))}
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* Orta ve sağ blok: Organizasyon ve iletişim */}
@@ -184,12 +177,12 @@ const Footer = () => {
           <p className="text-sm text-center ">
             <span className="text-[#ffffffb2]">© {currentYear}. </span>
             <span className="font-bold text-[#ffffffcc]">
-              Young Interventional Radiologists
+              Genç Girişimsel Radyologlar
             </span>
             <span className="text-[#ffffffb2]">. Tüm hakları saklıdır.</span>
           </p>
 
-          <nav
+          {/* <nav
             className="inline-flex items-center gap-4 "
             role="navigation"
             aria-label="Footer links"
@@ -203,7 +196,7 @@ const Footer = () => {
                 {link.text}
               </a>
             ))}
-          </nav>
+          </nav> */}
         </div>
       </footer>
 
